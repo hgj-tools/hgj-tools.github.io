@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src blob: data:; font-src data:; frame-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src blob: data:; font-src data:; frame-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>איחוד ופיצול PDF</title>
 <script>try{var t=localStorage.getItem("hgj-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <style>
@@ -523,7 +523,7 @@ footer .lic p[dir=ltr]{text-align:left}
 //# sourceMappingURL=pdf-lib.min.js.map
 </script>
 <script type="module">// כלי איחוד ופיצול PDF. הכל רץ בדפדפן; הדף נעול ב CSP בלי גישה לרשת.
-const VERSION = '1.4.0 (22.11.2026)';
+const VERSION = '1.4.1 (23.12.2026)';
 const TOOL_NAME = 'כלי איחוד ופיצול PDF';
 const { PDFDocument, degrees, StandardFonts, rgb } = PDFLib;
 const pdfjs = globalThis.pdfjsLib;
@@ -608,6 +608,14 @@ async function pageDiff(docA, docB, n) {
   let sum = 0;
   for (let i = 0; i < a.data.length; i += 4) sum += Math.abs(a.data[i] - b.data[i]) + Math.abs(a.data[i + 1] - b.data[i + 1]) + Math.abs(a.data[i + 2] - b.data[i + 2]);
   return sum / (a.data.length / 4 * 3);
+}
+// תמונות JPEG 2000 (ש Acrobat יוצר בהקטנת קובץ) מפוענחות ב WebAssembly, ולכן ה CSP כולל 'wasm-unsafe-eval'.
+// אם הדפדפן חוסם אותו, pdf.js משאיר במקומן שטח ריק בלי שגיאה. לכן בודקים מראש ומודיעים
+const canWasm = (() => { try { new WebAssembly.Module(Uint8Array.of(0, 97, 115, 109, 1, 0, 0, 0)); return true; } catch { return false; } })();
+function hasJpx(bytes) {
+  const w = [47, 74, 80, 88, 68, 101, 99, 111, 100, 101];       // /JPXDecode
+  for (let i = bytes.indexOf(47); i >= 0; i = bytes.indexOf(47, i + 1)) if (w.every((c, k) => bytes[i + k] === c)) return true;
+  return false;
 }
 // פענוח קובץ מוגן לעותק לא מוצפן. מחזיר את המסמך ב pdf-lib המקורית, או זורק שגיאה (ואז העמודים נכנסים כתמונה).
 // העותק נבדק לפני שסומכים עליו: אותו מספר עמודים, ועמוד ראשון, אמצעי ואחרון שנראים כמו במקור
@@ -826,6 +834,8 @@ async function addFiles(fileList, insertAt = null) {
         }
         if (src.kind === 'image') pages[0].aspect = imageLayout(src.img.w, src.img.h).aspect;
         added.push(...pages);
+        if (type === 'pdf' && !canWasm && hasJpx(bytes))
+          toast(`${src.name}: בקובץ יש תמונות בפורמט JPEG 2000, והדפדפן הזה לא יכול להציג אותן. הן יופיעו כאן ריקות. שמירה רגילה תשמור אותן, אבל לא כדאי להשתמש בשמירה מוקטנת או בייצוא כתמונות. מומלץ לפתוח את הכלי ב Chrome או ב Edge מעודכנים.`, 'err');
         if (src.note === 'decrypted')
           toast(`${src.name}: הקובץ מוגן. ההגנה הוסרה, והעמודים ייכנסו לקובץ החדש כמו שהם, עם הטקסט. בקובץ החדש לא תהיה סיסמה, אלא אם תבחרו "שמירה עם סיסמה".`, 'warn');
         else if (src.note === 'encrypted' || src.note === 'password')
@@ -2380,7 +2390,7 @@ $('#ver').textContent = VERSION;
 updateBar();
 
 // ממשק לבדיקות אוטומטיות
-window.__tool = { marks, makeMark, placeMark, copyMarkTo, removeMark, markPlacement, rotFrac, rotRect, renderStamp, imageToMarkCanvas, trimCanvas, sigDialog, stampDialog, openPreview, paintMarkLayer, rememberMark, forgetMark, storedMarks, loadStoredMarks, renderPageCanvas, pageAspect, state, addFiles, buildPdf, movePages, rotate, deletePages, insertBlank, undo, moveSource, render, renderSel, engine, pageById, cardById, imageLayout, parseRanges, splitPlan, partName, selPositions, setSelection, moveStep, reverseOrder, splitDialog, selectDialog, pageImage, exportImages, exportDialog, loadXLib, xtest, decryptToPlain, protectPdf, protectDialog, shrinkDialog, numberDialog, saveList, SHRINK, setImgMode: m => { $('#imgMode').value = m; $('#imgMode').onchange({ target: $('#imgMode') }); } };
+window.__tool = { marks, makeMark, placeMark, copyMarkTo, removeMark, markPlacement, rotFrac, rotRect, renderStamp, imageToMarkCanvas, trimCanvas, sigDialog, stampDialog, openPreview, paintMarkLayer, rememberMark, forgetMark, storedMarks, loadStoredMarks, renderPageCanvas, pageAspect, state, addFiles, buildPdf, movePages, rotate, deletePages, insertBlank, undo, moveSource, render, renderSel, engine, pageById, cardById, imageLayout, parseRanges, canWasm, hasJpx, splitPlan, partName, selPositions, setSelection, moveStep, reverseOrder, splitDialog, selectDialog, pageImage, exportImages, exportDialog, loadXLib, xtest, decryptToPlain, protectPdf, protectDialog, shrinkDialog, numberDialog, saveList, SHRINK, setImgMode: m => { $('#imgMode').value = m; $('#imgMode').onchange({ target: $('#imgMode') }); } };
 </script>
 </body>
 </html>
