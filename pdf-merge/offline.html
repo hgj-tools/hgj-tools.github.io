@@ -155,6 +155,8 @@ dialog .warnbox{margin-top:10px;border:1px solid #f1c97a;background:#fff8e6;colo
 dialog label.r{display:flex;align-items:center;gap:8px;margin:8px 0}
 dialog .err{color:var(--no);font-size:13px;min-height:18px;margin-top:6px}
 dialog .note{color:var(--muted);font-size:12.5px}
+#dlgShrink .sub{margin-inline-start:26px;font-size:14px}
+#dlgShrink .part{margin-top:16px;padding-top:12px;border-top:1px solid var(--border);font-weight:700}
 
 #dlgPreview{max-width:96vw;width:96vw;height:94vh}
 #dlgPreview[open]{display:flex;flex-direction:column}
@@ -205,6 +207,7 @@ footer .lic p[dir=ltr]{text-align:left}
 :root[data-theme="dark"] .top .links a{color:#fff;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.28)}
 :root[data-theme="dark"] .top .links a:hover{background:rgba(255,255,255,.28)}
 @media (max-width:720px){.top,.bar .in,.wrap{padding-left:16px;padding-right:16px}.grp.out{margin-inline-start:0}.bar{position:static}.sep{display:none}.top .in{flex-wrap:wrap}.top .links{margin-inline-start:0}.toasts{right:12px;left:12px;max-width:none}}
+@media (max-width:720px){dialog{max-width:calc(100vw - 20px);width:calc(100vw - 20px)}dialog .btn{min-height:44px;font-size:15px}dialog .ft .btn{flex:1 1 auto;justify-content:center}dialog label.r{min-height:44px;margin:2px 0}dialog input[type=radio],dialog input[type=checkbox]{width:20px;height:20px;flex:none}dialog input[type=password],dialog input[type=text],dialog input[type=number],dialog select{min-height:44px;font-size:16px}dialog input[type=number]{width:96px}}
 </style>
 </head>
 <body>
@@ -252,7 +255,7 @@ footer .lic p[dir=ltr]{text-align:left}
     <button class="btn" id="bExtract" data-need="sel" title="שמירת העמודים שנבחרו בלבד כקובץ חדש"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 14h6M12 11l3 3-3 3"/></svg>שמירת הנבחרים</button>
     <button class="btn" id="bSplit" data-need="pages2" title="חלוקת הקובץ לכמה קבצים"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg>פיצול</button>
     <button class="btn" id="bProtect" data-need="pages" title="שמירת כל העמודים כקובץ PDF אחד שנפתח רק עם סיסמה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>שמירה עם סיסמה</button>
-    <button class="btn" id="bShrink" data-need="pages" title="שמירת הקובץ בגודל קטן יותר. מתאים לקבצים סרוקים"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>שמירה מוקטנת</button>
+    <button class="btn" id="bShrink" data-need="pages" title="שמירת הקובץ בגודל קטן יותר, בלי לפגוע בטקסט"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>שמירה מוקטנת</button>
     <button class="btn" id="bImages" data-need="pages" title="שמירת עמודים כקובצי תמונה, JPG או PNG"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg>ייצוא כתמונות</button>
     <button class="btn" id="bNumber" data-need="pages" aria-pressed="false" title="כתיבת מספר בתחתית כל עמוד בקובץ שנשמר"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 17h6"/></svg><span>מספור עמודים</span></button>
     <button class="btn danger" id="bClear" data-need="pages" title="הסרת כל הקבצים מהחלון">ניקוי הכל</button>
@@ -261,7 +264,7 @@ footer .lic p[dir=ltr]{text-align:left}
 
 <div class="wrap">
   <div class="files" id="files"></div>
-  <p class="tips" id="tips" hidden>לחיצה בוחרת עמוד · Ctrl ולחיצה מוסיף לבחירה · Shift ולחיצה בוחר רצף · גוררים עמודים כדי לשנות סדר, וגוררים קובץ מהשורה העליונה כדי להזיז את כל העמודים שלו · לחיצה כפולה מגדילה · במקלדת: חצים עוברים בין העמודים, רווח בוחר, Alt וחץ מזיז</p>
+  <p class="tips" id="tips" hidden>לחיצה בוחרת עמוד. Ctrl ולחיצה מוסיף לבחירה. Shift ולחיצה בוחר רצף. גוררים עמודים כדי לשנות סדר, וגוררים קובץ מהשורה העליונה כדי להזיז את כל העמודים שלו. לחיצה כפולה מגדילה. במקלדת: חצים עוברים בין העמודים, רווח בוחר, Alt וחץ מזיז</p>
   <div class="empty" id="empty">
     <svg class="big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
     <h2>גררו לכאן קובצי PDF ותמונות</h2>
@@ -271,7 +274,7 @@ footer .lic p[dir=ltr]{text-align:left}
   </div>
   <div class="grid" id="grid" role="listbox" aria-multiselectable="true" aria-label="העמודים לפי הסדר"></div>
 </div>
-<footer id="foot">כלי איחוד ופיצול PDF · גרסה <span id="ver"></span>
+<footer id="foot">כלי איחוד ופיצול PDF, גרסה <span id="ver"></span>
   <details class="lic"><summary>רישיונות קוד פתוח</summary>
   <p>הכלי מסופק כמות שהוא, לשימוש עזר, ואינו אוסף או שולח מידע. חתימה או חותמת נשמרות בדפדפן רק אם ביקשתם זאת, ואפשר למחוק אותן בכל רגע. הכלי מטמיע שלוש ספריות קוד פתוח:</p>
   <p dir="ltr">PDF.js 4.10.38, Copyright Mozilla Foundation. Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Includes core-js, MIT License.<br>
@@ -347,11 +350,19 @@ footer .lic p[dir=ltr]{text-align:left}
 <dialog id="dlgShrink"><form method="dialog">
   <div class="hd">שמירה מוקטנת</div>
   <div class="bd">
-    <div style="margin-bottom:8px">מתאים לקבצים סרוקים שגדולים מדי למשלוח או להעלאה. כל העמודים נשמרים מחדש כתמונות דחוסות.</div>
+    <div class="note" id="shNow"></div>
+    <label class="r"><input type="radio" name="shrink" value="slim" checked> <span><b>להקטין רק את התמונות</b> (מומלץ)</span></label>
+    <div class="sub">
+      <div>הטקסט נשאר כמו שהוא, ואפשר לחפש בו ולהעתיק. איכות התמונות יורדת רק כמה שצריך כדי להגיע לגודל.</div>
+      <div class="row2"><label>גודל רצוי, עד <input type="number" id="shGoal" min="0.1" step="any" inputmode="decimal" value="19"> מ"ב</label></div>
+      <div id="shErr" class="err" role="alert"></div>
+    </div>
+    <div class="part">לקובץ סרוק, כשזה לא מספיק: כל עמוד הופך לתמונה</div>
     <label class="r"><input type="radio" name="shrink" value="hi"> איכות גבוהה (הקטנה מתונה)</label>
-    <label class="r"><input type="radio" name="shrink" value="mid" checked> איכות בינונית</label>
+    <label class="r"><input type="radio" name="shrink" value="mid"> איכות בינונית</label>
     <label class="r"><input type="radio" name="shrink" value="low"> קובץ קטן ככל האפשר (מתאים לקריאה במסך)</label>
-    <div class="warnbox">שימו לב: בקובץ המוקטן הטקסט הופך לתמונה, ולכן אי אפשר לחפש בו או להעתיק ממנו. הקובץ המקורי לא משתנה. אם ההקטנה לא מקטינה את הקובץ, הוא יישמר כרגיל.</div>
+    <div class="warnbox">בשלוש האפשרויות האלה הטקסט הופך לתמונה, ואי אפשר לחפש בו או להעתיק ממנו.</div>
+    <div class="note" style="margin-top:10px">הקובץ המקורי לא משתנה. סימניות וקישורים בין עמודים לא עוברים לקובץ החדש, כמו בכל שמירה בכלי.</div>
   </div>
   <div class="ft"><button class="btn primary" value="ok">שמירה מוקטנת</button><button class="btn" value="cancel">ביטול</button></div>
 </form></dialog>
@@ -523,7 +534,7 @@ footer .lic p[dir=ltr]{text-align:left}
 //# sourceMappingURL=pdf-lib.min.js.map
 </script>
 <script type="module">// כלי איחוד ופיצול PDF. הכל רץ בדפדפן; הדף נעול ב CSP בלי גישה לרשת.
-const VERSION = '1.4.1 (23.12.2026)';
+const VERSION = '1.5.0 (23.12.2026)';
 const TOOL_NAME = 'כלי איחוד ופיצול PDF';
 const { PDFDocument, degrees, StandardFonts, rgb } = PDFLib;
 const pdfjs = globalThis.pdfjsLib;
@@ -1690,6 +1701,207 @@ async function buildPdf(list, title, onProgress, opts = {}) {
   return out.save();
 }
 
+// ---------- הקטנה שנוגעת רק בתמונות (הטקסט, הגופנים והשרטוטים נשארים כמו שהם) ----------
+// [נקודות לאינץ', איכות], מהעדינה לחזקה. נבחרת הראשונה שמספיקה ליעד. בלי יעד אפשרי: SLIM_FAIR, ולא איכות ירודה לחינם
+const SLIM = [[220, .85], [200, .82], [180, .80], [165, .78], [150, .75], [135, .70], [120, .62], [105, .52], [90, .42], [75, .35]], SLIM_FAIR = 4;
+const N_ = s => PDFLib.PDFName.of(s);
+const mulM = (m, n) => [m[0] * n[0] + m[1] * n[2], m[0] * n[1] + m[1] * n[3], m[2] * n[0] + m[3] * n[2], m[2] * n[1] + m[3] * n[3], m[4] * n[0] + m[5] * n[2] + n[4], m[4] * n[1] + m[5] * n[3] + n[5]];
+// איפה כל תמונה מוצגת ובאיזה גודל: עוברים על פקודות העמוד (q, Q, cm, Do), גם בתוך טפסים מקוננים.
+// מחזיר ref -> { dpi: הרזולוציה במקום שבו היא מוצגת הכי גדולה, pages: העמודים }
+function imageUses(doc) {
+  const { PDFDict, PDFArray, PDFRawStream, PDFStream, PDFRef, decodePDFRawStream } = PDFLib, cx = doc.context, uses = new Map();
+  const text = s => { const b = s instanceof PDFRawStream ? decodePDFRawStream(s).decode() : s.getContents(); let t = ''; for (let i = 0; i < b.length; i += 32768) t += String.fromCharCode.apply(null, b.subarray(i, i + 32768)); return t; };
+  const nums = a => a instanceof PDFArray ? a.asArray().map(x => cx.lookup(x)?.asNumber?.()) : null;
+  const walk = (t, res, ctm, page, depth) => {
+    const xo = res && cx.lookup(res.get(N_('XObject'))), re = /[\0\t\n\f\r ]+|%[^\r\n]*|\/[^\0\t\n\f\r ()<>[\]{}\/%]*|[^\0\t\n\f\r ()<>[\]{}\/%]+|[^]/y, st = []; let m, ops = [], name = null;
+    while ((m = re.exec(t))) {
+      const k = m[0], c = k.charCodeAt(0);
+      if (c <= 32 || c === 37) continue;
+      if (c === 40) { let d = 1, i = re.lastIndex; for (; i < t.length && d; i++) { const x = t.charCodeAt(i); if (x === 92) i++; else if (x === 40) d++; else if (x === 41) d--; } re.lastIndex = i; continue; }
+      if (c === 60 && t[re.lastIndex] !== '<') { const i = t.indexOf('>', re.lastIndex); re.lastIndex = i < 0 ? t.length : i + 1; continue; }
+      if (c === 60) { re.lastIndex++; continue; }
+      if (c === 47) { name = k.slice(1); continue; }
+      if ((c >= 48 && c <= 57) || c === 43 || c === 45 || c === 46) { ops.push(parseFloat(k)); continue; }
+      if (k === 'q') st.push(ctm);
+      else if (k === 'Q') ctm = st.pop() || ctm;
+      else if (k === 'cm') { const a = ops.slice(-6); if (a.length === 6 && a.every(Number.isFinite)) ctm = mulM(a, ctm); }
+      else if (k === 'BI') { const e = /[\0\t\n\f\r ]EI(?=[\0\t\n\f\r \/]|$)/g; e.lastIndex = Math.max(re.lastIndex, t.indexOf('ID', re.lastIndex)); const f = e.exec(t); re.lastIndex = f ? e.lastIndex : t.length; }
+      else if (k === 'Do' && xo instanceof PDFDict && name != null) {
+        const key = xo.keys().find(x => x.decodeText() === name || x.toString() === '/' + name), ref = key && xo.get(key), s = ref && cx.lookup(ref);
+        if (s instanceof PDFStream && ref instanceof PDFRef) {
+          const sub = String(cx.lookup(s.dict.get(N_('Subtype'))));
+          if (sub === '/Image') {
+            const W = cx.lookup(s.dict.get(N_('Width')))?.asNumber(), H = cx.lookup(s.dict.get(N_('Height')))?.asNumber(), w = Math.hypot(ctm[0], ctm[1]) / 72, h = Math.hypot(ctm[2], ctm[3]) / 72;
+            const u = uses.get(ref) || { ref, dpi: Infinity, pages: new Set() }; if (w > 0 && h > 0) u.dpi = Math.min(u.dpi, W / w, H / h); u.pages.add(page); uses.set(ref, u);
+          } else if (sub === '/Form' && depth < 8) {
+            const mt = nums(cx.lookup(s.dict.get(N_('Matrix')))), r2 = cx.lookup(s.dict.get(N_('Resources')));
+            walk(text(s), r2 instanceof PDFDict ? r2 : res, mt && mt.length === 6 ? mulM(mt, ctm) : ctm, page, depth + 1);
+          }
+        }
+      }
+      if (!/^[<>[\]{}]$/.test(k)) { ops = []; if (k !== 'Do') name = null; }
+    }
+  };
+  doc.getPages().forEach((pg, i) => {
+    try {
+      const c = pg.node.Contents(), parts = c instanceof PDFArray ? c.asArray().map(r => cx.lookup(r)) : c ? [c] : [];
+      walk(parts.map(text).join('\n'), pg.node.Resources(), [1, 0, 0, 1, 0, 0], i, 0);
+    } catch (e) { console.warn('עמוד ' + (i + 1) + ': התמונות בו לא יוקטנו', e); }
+  });
+  return uses;
+}
+// כותרת ה JPEG: מידות, מספר ערוצים, ועותק בלי EXIF ובלי פרופיל צבע. PDF מתעלם משניהם, והדפדפן לא
+function jpegInfo(b) {
+  if (b[0] !== 0xFF || b[1] !== 0xD8) return null;
+  const keep = [b.subarray(0, 2)]; let i = 2, r = null;
+  while (i + 4 <= b.length) {
+    if (b[i] !== 0xFF) return null;
+    const m = b[i + 1]; if (m === 0xFF) { i++; continue; }
+    const n = (b[i + 2] << 8) | b[i + 3], seg = b.subarray(i, i + 2 + n);
+    if (m === 0xDA) { keep.push(b.subarray(i)); return r && { ...r, clean: new Blob(keep, { type: 'image/jpeg' }) }; }
+    if (m >= 0xC0 && m <= 0xCF && m !== 0xC4 && m !== 0xC8 && m !== 0xCC) r = { bits: b[i + 4], h: (b[i + 5] << 8) | b[i + 6], w: (b[i + 7] << 8) | b[i + 8], n: b[i + 9] };
+    if (!((m >= 0xE1 && m <= 0xED) || m === 0xEF || m === 0xFE)) keep.push(seg);      // נשארים APP0 ו APP14 (סוג הצבע)
+    i += 2 + n;
+  }
+  return null;
+}
+// האם אפשר להקטין את התמונה בלי סיכון. מה שלא מוכר לגמרי נשאר כמו שהוא
+function slimKind(cx, s) {
+  const { PDFArray, PDFDict, PDFRawStream } = PDFLib, g = k => cx.lookup(s.dict.get(N_(k)));
+  if (!(s instanceof PDFRawStream)) return { skip: 'other' };
+  const raw = s.contents.length, w = g('Width')?.asNumber(), h = g('Height')?.asNumber();
+  if (raw < 20000 || w > 16000 || h > 16000 || w * h > 12e7 || String(g('ImageMask')) === 'true' || !(w > 0 && h > 0)) return { skip: 'small' };
+  let cs = g('ColorSpace'), n = 0;
+  if (cs instanceof PDFArray && cs.size() === 1) cs = cx.lookup(cs.get(0));
+  if (cs instanceof PDFArray) { if (String(cx.lookup(cs.get(0))) === '/ICCBased') n = cx.lookup(cs.get(1))?.dict?.lookup(N_('N'))?.asNumber() || 0; }
+  else n = { '/DeviceRGB': 3, '/DeviceGray': 1, '/DeviceCMYK': 4 }[String(cs)] || 0;
+  if (n === 4) return { skip: 'cmyk', raw };
+  if (n !== 1 && n !== 3) return { skip: 'other', raw };
+  const sm = g('SMask');
+  if (g('Mask') instanceof PDFArray || g('Decode') || g('Alternates') || (g('SMaskInData')?.asNumber?.() || 0) || (sm && sm.dict && sm.dict.get(N_('Matte')))) return { skip: 'other', raw };
+  let f = g('Filter'); if (f instanceof PDFArray) f = f.size() === 1 ? cx.lookup(f.get(0)) : f.size() ? 'many' : undefined;
+  f = f === undefined ? '' : String(f);
+  let dp = g('DecodeParms'); if (dp instanceof PDFArray) dp = cx.lookup(dp.get(0));
+  if (f === '/DCTDecode') {
+    const j = jpegInfo(s.contents);
+    if (!j || j.bits !== 8 || j.n !== n || j.w !== w || j.h !== h || (dp instanceof PDFDict && dp.get(N_('ColorTransform')))) return { skip: j && j.n === 4 ? 'cmyk' : 'other', raw };
+    return { kind: 'jpg', n, w, h, raw, clean: j.clean, worth: .92 };
+  }
+  if (f === '/JPXDecode') return canWasm ? { kind: 'pdf', n, w, h, raw, worth: .92 } : { skip: 'other', raw };
+  if (['', '/FlateDecode', '/LZWDecode', '/RunLengthDecode'].includes(f) && g('BitsPerComponent')?.asNumber() === 8) return { kind: 'pdf', n, w, h, raw, worth: .5 };   // גרפיקה חדה נשארת, אלא אם החיסכון גדול
+  return { skip: 'other', raw };
+}
+const canvasOf = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+// הפיקסלים של התמונה כמו שהם בקובץ, בלי שקיפות
+async function decodeImage(cx, s, k) {
+  const cv = canvasOf(k.w, k.h), c = cv.getContext('2d', { alpha: false });
+  // בטלפון ובדפדפנים מסוימים קנבס גדול מדי נשאר ריק בלי שגיאה. בודקים בפינה הרחוקה, ואם כך התמונה נשארת כמו שהיא
+  c.fillStyle = '#fff'; c.fillRect(k.w - 1, k.h - 1, 1, 1); if (c.getImageData(k.w - 1, k.h - 1, 1, 1).data[0] !== 255) throw new Error('canvas too big');
+  if (k.kind === 'jpg') { const b = await createImageBitmap(k.clean); if (b.width !== k.w || b.height !== k.h) throw new Error('image size'); c.drawImage(b, 0, 0); b.close(); return cv; }
+  // PNG ו JPEG 2000: עמוד זמני שיש בו רק את התמונה, ו pdf.js מפענח אותו
+  const d = await PDFDocument.create(), dict = d.context.obj({ Type: 'XObject', Subtype: 'Image', Width: k.w, Height: k.h, ColorSpace: k.n === 1 ? 'DeviceGray' : 'DeviceRGB', BitsPerComponent: 8 });
+  for (const key of ['Filter', 'DecodeParms']) { const v = cx.lookup(s.dict.get(N_(key))); if (v) dict.set(N_(key), v.clone ? v.clone(d.context) : v); }
+  const pg = d.addPage([k.w, k.h]), ref = d.context.register(PDFLib.PDFRawStream.of(dict, s.contents));
+  pg.node.setXObject(N_('I'), ref); pg.pushOperators(PDFLib.pushGraphicsState(), PDFLib.concatTransformationMatrix(k.w, 0, 0, k.h, 0, 0), PDFLib.drawObject('I'), PDFLib.popGraphicsState());
+  const doc = await pdfjs.getDocument({ data: await d.save({ useObjectStreams: false }), isEvalSupported: false, verbosity: 0 }).promise;
+  try { const p = await doc.getPage(1); c.fillStyle = '#fff'; c.fillRect(0, 0, k.w, k.h); await p.render({ canvasContext: c, viewport: p.getViewport({ scale: 1 }) }).promise; } finally { await doc.destroy(); }
+  return cv;
+}
+// מקודד JPEG באפור (הדפדפן יודע לשמור רק JPEG צבעוני, ותמונה אפורה חייבת להישאר בערוץ אחד). טבלאות התקן, בלי תת דגימה
+const ZZ = [0, 1, 8, 16, 9, 2, 3, 10, 17, 24, 32, 25, 18, 11, 4, 5, 12, 19, 26, 33, 40, 48, 41, 34, 27, 20, 13, 6, 7, 14, 21, 28, 35, 42, 49, 56, 57, 50, 43, 36, 29, 22, 15, 23, 30, 37, 44, 51, 58, 59, 52, 45, 38, 31, 39, 46, 53, 60, 61, 54, 47, 55, 62, 63];
+const LQ = [16, 11, 10, 16, 24, 40, 51, 61, 12, 12, 14, 19, 26, 58, 60, 55, 14, 13, 16, 24, 40, 57, 69, 56, 14, 17, 22, 29, 51, 87, 80, 62, 18, 22, 37, 56, 68, 109, 103, 77, 24, 35, 55, 64, 81, 104, 113, 92, 49, 64, 78, 87, 103, 121, 120, 101, 72, 92, 95, 98, 112, 100, 103, 99];
+const DCB = [0, 1, 5, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0], DCV = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], ACB = [0, 2, 1, 3, 3, 2, 4, 3, 5, 5, 4, 4, 0, 0, 1, 125];
+const ACV = [...atob('AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6')].map(c => c.charCodeAt(0));
+function encodeGray(px, w, h, quality) {
+  const q = Math.max(1, Math.min(100, Math.round(quality * 100))), sc = q < 50 ? 5000 / q : 200 - 2 * q, Q = LQ.map(v => Math.max(1, Math.min(255, Math.floor((v * sc + 50) / 100))));
+  const huff = (bits, vals) => { const t = []; let code = 0, k = 0; bits.forEach((n, l) => { for (let i = 0; i < n; i++) t[vals[k++]] = [code++, l + 1]; code <<= 1; }); return t; };
+  const DC = huff(DCB, DCV), AC = huff(ACB, ACV), C = new Float64Array(64); for (let u = 0; u < 8; u++) for (let x = 0; x < 8; x++) C[u * 8 + x] = (u ? .5 : Math.SQRT1_2 / 2) * Math.cos((2 * x + 1) * u * Math.PI / 16);
+  let out = new Uint8Array(Math.max(65536, w * h >> 2)), o = 0, acc = 0, nb = 0;
+  const put = v => { if (o + 2 > out.length) { const n = new Uint8Array(out.length * 2); n.set(out); out = n; } out[o++] = v; }, word = v => { put(v >> 8); put(v & 255); };
+  const bits = (v, n) => { for (let i = n - 1; i >= 0; i--) { acc = (acc << 1) | ((v >> i) & 1); if (++nb === 8) { put(acc); if (acc === 255) put(0); acc = 0; nb = 0; } } };
+  word(0xFFD8); word(0xFFE0); word(16); [74, 70, 73, 70, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0].forEach(put); word(0xFFDB); word(67); put(0); ZZ.forEach(z => put(Q[z]));
+  word(0xFFC0); word(11); put(8); word(h); word(w); [1, 1, 0x11, 0].forEach(put); for (const [id, b, v] of [[0, DCB, DCV], [0x10, ACB, ACV]]) { word(0xFFC4); word(19 + v.length); put(id); b.forEach(put); v.forEach(put); }
+  word(0xFFDA); word(8); [1, 1, 0, 0, 63, 0].forEach(put);
+  const B = new Float64Array(64), T = new Float64Array(64), Z = new Int32Array(64), size = v => 32 - Math.clz32(Math.abs(v)); let last = 0;
+  for (let y = 0; y < h; y += 8) for (let x = 0; x < w; x += 8) {
+    for (let j = 0; j < 8; j++) { const r = Math.min(h - 1, y + j) * w; for (let i = 0; i < 8; i++) B[j * 8 + i] = px[(r + Math.min(w - 1, x + i)) * 4] - 128; }
+    for (let j = 0; j < 8; j++) for (let u = 0; u < 8; u++) { let s = 0; for (let i = 0; i < 8; i++) s += B[j * 8 + i] * C[u * 8 + i]; T[j * 8 + u] = s; }
+    for (let u = 0; u < 8; u++) for (let v = 0; v < 8; v++) { let s = 0; for (let j = 0; j < 8; j++) s += T[j * 8 + u] * C[v * 8 + j]; B[v * 8 + u] = s; }
+    for (let k = 0; k < 64; k++) Z[k] = Math.round(B[ZZ[k]] / Q[ZZ[k]]);
+    const d = Z[0] - last; last = Z[0]; let n = size(d); bits(...DC[n]); if (n) bits(d < 0 ? d + (1 << n) - 1 : d, n);
+    let end = 63, run = 0; while (end > 0 && !Z[end]) end--;
+    for (let k = 1; k <= end; k++) { const v = Z[k]; if (!v) { run++; continue; } while (run > 15) { bits(...AC[0xF0]); run -= 16; } n = size(v); bits(...AC[run << 4 | n]); bits(v < 0 ? v + (1 << n) - 1 : v, n); run = 0; }
+    if (end < 63) bits(...AC[0]);
+  }
+  if (nb) bits(127, 8 - nb);
+  word(0xFFD9); return out.slice(0, o);
+}
+async function encodeImage(cv, k, dpi, [to, q]) {
+  const f = dpi > to * 1.08 ? to / dpi : 1; let c = cv;
+  if (f < 1) { c = canvasOf(Math.max(1, Math.round(k.w * f)), Math.max(1, Math.round(k.h * f))); const x = c.getContext('2d', { alpha: false }); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(cv, 0, 0, c.width, c.height); }
+  const b = k.n === 1 ? encodeGray(c.getContext('2d', { alpha: false }).getImageData(0, 0, c.width, c.height).data, c.width, c.height, q) : new Uint8Array(await (await canvasBlob(c, 'image/jpeg', q)).arrayBuffer());
+  const r = b.length < k.raw * k.worth ? { bytes: b, w: c.width, h: c.height } : null;
+  if (c !== cv) c.width = c.height = 0;
+  return r;
+}
+// ההבדל הגדול ביותר בין שני עמודים, לפי משבצות, כדי שגם תמונה קטנה שהשתבשה תיתפס (0 עד 255)
+async function cellDiff(docA, docB, n) {
+  const draw = async d => {
+    const pg = await d.getPage(n), v = pg.getViewport({ scale: 1 }), vp = pg.getViewport({ scale: 220 / Math.max(v.width, v.height) }), cv = canvasOf(Math.max(1, Math.round(vp.width)), Math.max(1, Math.round(vp.height))), c = cv.getContext('2d', { willReadFrequently: true });
+    c.fillStyle = '#fff'; c.fillRect(0, 0, cv.width, cv.height); await pg.render({ canvasContext: c, viewport: vp }).promise; pg.cleanup(); return c.getImageData(0, 0, cv.width, cv.height);
+  };
+  const [a, b] = await Promise.all([draw(docA), draw(docB)]); if (a.width !== b.width || a.height !== b.height) return 255;
+  let worst = 0; const S = 11;
+  for (let y = 0; y < a.height; y += S) for (let x = 0; x < a.width; x += S) { const s = [0, 0, 0]; let m = 0; for (let j = y; j < Math.min(y + S, a.height); j++) for (let i = x; i < Math.min(x + S, a.width); i++) { const k = (j * a.width + i) * 4; for (let c = 0; c < 3; c++) s[c] += a.data[k + c] - b.data[k + c]; m++; } if (m > 40) worst = Math.max(worst, ...s.map(v => Math.abs(v) / m)); }
+  return worst;
+}
+const SLIM_MAX_DIFF = 14;
+async function sameText(A, B, n) { const [a, b] = await Promise.all([A, B].map(async d => (await (await d.getPage(n)).getTextContent()).items.map(i => i.str + '|' + (i.transform || []).join()).join('\n'))); return a === b; }
+// מקבלת קובץ מוכן ומחזירה { bytes, reached, changed, cmyk, level }. זורקת 'slim differs' אם עמוד לא יצא כמו במקור
+async function slimPdf(plain, want, onProgress = () => {}) {
+  const goal = want - 4096;        // מרווח קטן לכותרות הקובץ
+  const same = { bytes: plain, reached: plain.length <= want, changed: 0, cmyk: 0, level: -1 }; if (same.reached) return same;
+  const doc = await PDFDocument.load(plain, { updateMetadata: false }), cx = doc.context, list = []; let cmyk = 0;
+  for (const u of imageUses(doc).values()) { const s = cx.lookup(u.ref), k = slimKind(cx, s); if (k.skip) { if (k.skip === 'cmyk') cmyk++; } else if (Number.isFinite(u.dpi)) list.push({ ...u, s, k }); }
+  same.cmyk = cmyk; if (!list.length) return same;
+  const tries = new Map(); let step = 0;
+  const attempt = async lv => {
+    if (tries.has(lv)) return tries.get(lv);
+    const r = new Map(); let size = plain.length; step++;
+    for (const [i, u] of list.entries()) {
+      onProgress(i, list.length, `תמונה ${i + 1} מתוך ${list.length}, ניסיון ${step}`);
+      if (u.bad) continue;
+      try {
+        const cv = await (slimTest.decode || decodeImage)(cx, u.s, u.k, u), e = await encodeImage(cv, u.k, u.dpi, SLIM[lv]); cv.width = cv.height = 0;
+        if (e) { r.set(u, e); size += e.bytes.length - u.k.raw; }
+      } catch (e) { u.bad = true; console.warn('תמונה שלא ניתן לפענח נשארת כמו שהיא', e); }
+      await tick();
+    }
+    const t = { r, size, lv }; tries.set(lv, t); return t;
+  };
+  let best = null;
+  if (plain.length - list.reduce((a, u) => a + u.k.raw, 0) < goal) {          // אחרת גם בלי תמונות בכלל הקובץ גדול מדי
+    let lo = 0, hi = SLIM.length - 1;
+    while (lo <= hi) { const m = (lo + hi) >> 1, t = await attempt(m); if (t.size <= goal) { best = t; hi = m - 1; } else lo = m + 1; for (const k of tries.keys()) if (k !== m && tries.get(k) !== best) tries.delete(k); }
+  }
+  const t = best || await attempt(SLIM_FAIR); if (!t.r.size) return same;
+  for (const [u, e] of t.r) {
+    const d = u.s.dict; d.set(N_('Width'), cx.obj(e.w)); d.set(N_('Height'), cx.obj(e.h)); d.set(N_('Filter'), N_('DCTDecode')); d.set(N_('BitsPerComponent'), cx.obj(8)); d.delete(N_('DecodeParms'));
+    cx.assign(u.ref, PDFLib.PDFRawStream.of(d, e.bytes));
+  }
+  if (slimTest.spoil) slimTest.spoil(cx, [...t.r.keys()]);
+  const bytes = await doc.save({ updateFieldAppearances: false }); if (bytes.length >= plain.length) return same;
+  // בודקים מול הקובץ הרגיל כל עמוד שיש בו תמונה שהוחלפה, בלי דגימה
+  const pages = [...new Set([...t.r.keys()].flatMap(u => [...u.pages]))].sort((a, b) => a - b);
+  const open = b => pdfjs.getDocument({ data: b.slice(), isEvalSupported: false, enableXfa: false, useSystemFonts: true, verbosity: 0 }).promise, [A, B] = await Promise.all([open(plain), open(bytes)]);
+  try {
+    if (A.numPages !== B.numPages) throw new Error('slim differs');
+    for (const [i, p] of pages.entries()) { onProgress(i, pages.length, `בדיקה מול המקור, עמוד ${p + 1}`); const d = await sameText(A, B, p + 1) ? await cellDiff(A, B, p + 1) : 255; if (d > SLIM_MAX_DIFF) throw Object.assign(new Error('slim differs'), { page: p + 1, diff: d }); }
+  } finally { await Promise.all([A.destroy(), B.destroy()]); }
+  return { bytes, reached: bytes.length <= want, changed: t.r.size, cmyk, level: t.lv };
+}
+const slimTest = {};        // לבדיקות: קלקול מכוון, כדי לוודא שההשוואה למקור תופסת
+
 async function buildWithBusy(list, title, label = 'מכין את הקובץ', opts = {}) {
   const b = busy(label, '');
   try { return await buildPdf(list, title, (d, t) => b.progress(d, t, `עמוד ${Math.min(d + 1, t)} מתוך ${t}`), opts); }
@@ -1732,6 +1944,18 @@ async function saveList(list, base, opts = {}) {
       const plain = await buildWithBusy(list, base, 'משווה לגודל הרגיל');
       if (bytes.length >= plain.length) { bytes = plain; toast('ההקטנה לא הייתה מקטינה את הקובץ הזה (הוא אינו סרוק), ולכן הוא נשמר כרגיל, עם הטקסט שלו.', 'warn'); }
       else note = `, במקום ${fmtSize(plain.length)} בשמירה רגילה`;
+    }
+    if (opts.slim) {
+      const plain = bytes, b = busy('מקטין את התמונות', '');
+      try {
+        const r = await slimPdf(plain, opts.slim, (i, n, m) => b.progress(i, n, m)), kept = r.cmyk ? ' יש בו תמונות בצבעי דפוס, והן נשארו כמו שהן.' : '';
+        bytes = r.bytes;
+        if (r.changed) note = `, במקום ${fmtSize(plain.length)}, הטקסט לא השתנה` + (r.level >= 7 ? ', איכות התמונות ירדה בצורה מורגשת' : '');
+        if (plain.length <= opts.slim) toast(`הקובץ כבר קטן מהגודל שביקשת (${fmtSize(plain.length)}), ולכן נשמר בלי שינוי.`, 'ok');
+        else if (!r.changed) toast('לא נמצאו בקובץ תמונות שאפשר להקטין, ולכן הוא נשמר כרגיל.' + kept, 'warn');
+        else if (!r.reached) toast(`הקובץ הוקטן ל ${fmtSize(bytes.length)}, אבל לא עד הגודל שביקשת: שאר הנפח אינו בתמונות שאפשר להקטין בלי לפגוע בקובץ.` + kept, 'warn');
+      } catch (e) { console.warn(e); bytes = plain; toast('בבדיקה מול המקור התמונות לא יצאו כמו שצריך, ולכן הקובץ נשמר כרגיל, בלי הקטנה.', 'warn'); }
+      finally { b.end(); }
     }
     if (opts.password) {
       const b = busy('מצפין את הקובץ', '');
@@ -1895,16 +2119,22 @@ async function exportDialog() {
   await exportImages(rSel.checked ? sel : state.pages.slice(), safeName($('#xName').value || 'עמוד'), $('#xFmt').value, parseInt($('#xDpi').value) || 150);
 }
 
-// ---------- שמירה מוקטנת (לקבצים סרוקים) ----------
+// ---------- שמירה מוקטנת: רק התמונות (ברירת המחדל), או כל עמוד כתמונה (לקבצים סרוקים) ----------
 const SHRINK = { hi: { dpi: 150, q: 0.75 }, mid: { dpi: 120, q: 0.6 }, low: { dpi: 96, q: 0.5 } };
 async function shrinkDialog() {
-  const d = $('#dlgShrink');
+  const d = $('#dlgShrink'), goal = $('#shGoal'), err = $('#shErr');
+  const now = [...new Set(state.pages.map(p => p.src).filter(Boolean))].reduce((a, s) => a + ((s.bytes || (s.img && s.img.bytes) || '').length || 0), 0) / 1048576;
+  $('#shNow').textContent = now ? `הקבצים שפתחת: ${now.toFixed(1)} מ"ב.` : '';
+  goal.value = now > 20 ? 19 : Math.max(.1, Math.floor(now * 7) / 10);      // 19 ולא 20, כדי לעבור גם מגבלה של 20 שנספרת אחרת
+  err.textContent = '';
+  goal.onfocus = () => { d.querySelector('[name=shrink][value=slim]').checked = true; };
+  d.querySelector('button[value=ok]').onclick = e => { if (d.querySelector('[name=shrink]:checked').value === 'slim' && !(parseFloat(goal.value) > 0)) { e.preventDefault(); err.textContent = 'צריך לכתוב גודל במ"ב, למשל 19.'; goal.focus(); } };
   d.returnValue = '';
   d.showModal();
   await new Promise(r => d.onclose = r);
   if (d.returnValue !== 'ok') return;
   const lv = d.querySelector('[name=shrink]:checked').value;
-  await saveList(state.pages, suggestedBase().replace(/ \(ערוך\)$/, '') + ' (מוקטן)', { shrink: SHRINK[lv] || SHRINK.mid });
+  await saveList(state.pages, suggestedBase().replace(/ \(ערוך\)$/, '') + ' (מוקטן)', lv === 'slim' ? { slim: parseFloat(goal.value) * 1048576 } : { shrink: SHRINK[lv] || SHRINK.mid });
 }
 
 // ---------- שמירה עם סיסמה ----------
@@ -1960,7 +2190,7 @@ async function paintPreview() {
   const p = pageById.get(pvId);
   const i = state.pages.indexOf(p);
   if (!p || i < 0) { $('#dlgPreview').close(); return; }
-  $('#pvTitle').textContent = `עמוד ${i + 1} מתוך ${state.pages.length}` + (p.src ? ` · ${p.src.name}${p.src.numPages > 1 ? ', עמ׳ ' + (p.index + 1) : ''}` : ' · עמוד ריק');
+  $('#pvTitle').textContent = `עמוד ${i + 1} מתוך ${state.pages.length}` + (p.src ? `, ${p.src.name}${p.src.numPages > 1 ? ', עמ׳ ' + (p.index + 1) : ''}` : ', עמוד ריק');
   $('#pvPrev').disabled = i === 0; $('#pvNext').disabled = i === state.pages.length - 1;
   const pv = $('#pv');
   const tok = ++pvToken;
@@ -2390,7 +2620,7 @@ $('#ver').textContent = VERSION;
 updateBar();
 
 // ממשק לבדיקות אוטומטיות
-window.__tool = { marks, makeMark, placeMark, copyMarkTo, removeMark, markPlacement, rotFrac, rotRect, renderStamp, imageToMarkCanvas, trimCanvas, sigDialog, stampDialog, openPreview, paintMarkLayer, rememberMark, forgetMark, storedMarks, loadStoredMarks, renderPageCanvas, pageAspect, state, addFiles, buildPdf, movePages, rotate, deletePages, insertBlank, undo, moveSource, render, renderSel, engine, pageById, cardById, imageLayout, parseRanges, canWasm, hasJpx, splitPlan, partName, selPositions, setSelection, moveStep, reverseOrder, splitDialog, selectDialog, pageImage, exportImages, exportDialog, loadXLib, xtest, decryptToPlain, protectPdf, protectDialog, shrinkDialog, numberDialog, saveList, SHRINK, setImgMode: m => { $('#imgMode').value = m; $('#imgMode').onchange({ target: $('#imgMode') }); } };
+window.__tool = { marks, makeMark, placeMark, copyMarkTo, removeMark, markPlacement, rotFrac, rotRect, renderStamp, imageToMarkCanvas, trimCanvas, sigDialog, stampDialog, openPreview, paintMarkLayer, rememberMark, forgetMark, storedMarks, loadStoredMarks, renderPageCanvas, pageAspect, state, addFiles, buildPdf, movePages, rotate, deletePages, insertBlank, undo, moveSource, render, renderSel, engine, pageById, cardById, imageLayout, parseRanges, canWasm, hasJpx, splitPlan, partName, selPositions, setSelection, moveStep, reverseOrder, splitDialog, selectDialog, pageImage, exportImages, exportDialog, loadXLib, xtest, decryptToPlain, protectPdf, protectDialog, shrinkDialog, numberDialog, saveList, SHRINK, slimPdf, slimTest, imageUses, encodeGray, SLIM, setImgMode: m => { $('#imgMode').value = m; $('#imgMode').onchange({ target: $('#imgMode') }); } };
 </script>
 </body>
 </html>
