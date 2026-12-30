@@ -1,8 +1,8 @@
 {
- "version": "2.8.1",
- "sha256": "6f6ec0a54bf1f1ad1f450cad3fe70c8061eadbf994bf8ee1e4771dc663e6f1f3",
- "signature": "R6A7Vqu+grvnP3c9wWqj+m1BjJEG8FY7Mgs4ay3F44TeGRWmwn4DkAcc4KmLylgkIORSwfFoUrglnlmbxYlePgb8rcdr52DUKaCrt9jnpBkGkJymyCif13+0GDyVKFgoNPg9shV6nP5c86uGd2v1UudBXiq5DIqQTIiQj8i0lD/qI1D+w1XU2SgMLBT+g+Jv6MFi8a834Dq577uxgfaU4WrSsrpCvPRNCrGL6YZ/JeNIoPpCp1FxR+UyQBC9eJzaQU68hPVI3I2yVa3nyeZexXzAAaP3ToK1NTLTFBwvaPM8FX5WEXcPgsOA6xqFB2FwFmOkTICJxYkqGy4hdX1n7YG5iwyvqreTB+nb8DE+/2KkQS/TXrgbJ9r6G9nvgqjcie6WgxKrKh9xjwE0RSz3PAsgUa6pQSfl6FR5VNPJM/8kD/nZ+Xj9j0EEBW06IAzggwvolbRpEFUDC5CpxhFfpLGUEhTe0Q9Tl9oPcuXKfM5Vt73rLIS7L8HA7J+vJvcn",
+ "version": "2.8.2",
+ "sha256": "9f9afee0f68f545deafd9430e817daba52c4e351b33397e985f813078496cbcd",
+ "signature": "qleckYqhvqw2OPhcU9qUJdLWvSFJORKSBIiaxSt0JKKETKUQ8QdLW2r9vqIWbbsm7aSKf8r55bhllCUsuJkqmJwL8Yw5kYBUL8Dj1LjyUu/m2znUc8W8yFbfRT3wGbyHWZQ/dYFaYP6TmBClb2FXoNRiDGmx3mMGBYlwdsS5NYkbT5EkUMWTpbFn8ukm+/Z8+ZMJbop1SvgzTN70qOgofCuJEwqQtzbMo2cZbkUH2lRYjv+wj/zKLOw0TYMFDCr1aPY8SfczoMiiJ8tsUJFH1UMAMY/vJoihVIe6stdDz3+4cHy36eRX9DfYhO6xM8P6fgOpaAk1ZTbHy1/VANFm/3FIqBdpNHLiPr94bSGW/5F+8OinRNBa/hcSr4iaW/l97JlKlASuHTcxZ9+9ovr9kr/+nAnYf5T/t6y7cBfb4mBXY3OmlgxAkJbu20EyPlNVG5TwTnQl+Db5gbKwk+W0RE9u8nXrwFLLh3OLz9PRR7mg7UqYeouSo7h/Q6DVoQbk",
  "url": "https://hgj-tools.github.io/pii-redactor/pii-redactor.zip",
  "notes": "\r  .Enter זאו 1 םידילקמ ןכדעל ידכ .םיישיא םינותנ הקנמ ילכל ןוכדע שי\n                                               .Enter קר ,גלדל ידכ\n      (.התוא ןקתמ הזה ןוכדעהו ,הגוצת תלקת ןה ןולחב תוכופהה תורושה)\n       Update available: type 1 and press Enter to update, or just\n                                                    Enter to skip.",
- "notes_he": "עברית קריאה בחלון ההפעלה, כולל שאלת העדכון."
+ "notes_he": "הכלי נטען גם במחשב עמוס, והשרת המקומי מגיש קבצים מתיקיית הכלי בלבד."
 }
